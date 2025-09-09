@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://wdhxycwc1hqx"]
+
+[ext_resource type="Script" uid="uid://cfyj6nql5cksd" path="res://area_3d.gd" id="1_ti8w2"]
+[ext_resource type="ArrayMesh" uid="uid://w6iajy55vup3" path="res://DnD Treasure Artifact.obj" id="2_t1ekm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rj7n6"]
+
+[node name="Area3D" type="Area3D"]
+script = ExtResource("1_ti8w2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.2, 0, 0, 0, -8.74228e-09, 0.2, 0, -0.2, -8.74228e-09, 0, 0, 0)
+mesh = ExtResource("2_t1ekm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_rj7n6")

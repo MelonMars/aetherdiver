@@ -1,0 +1,42 @@
+[gd_scene load_steps=8 format=3 uid="uid://big5ossqow8xn"]
+
+[ext_resource type="Script" uid="uid://bi331pnrkojpr" path="res://CaveGenerator.gd" id="1_a202f"]
+[ext_resource type="PackedScene" uid="uid://wdhxycwc1hqx" path="res://area_3d.tscn" id="2_a0tk4"]
+[ext_resource type="Script" uid="uid://73irdaih4ofy" path="res://character_body_3d.gd" id="2_noarx"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_a0tk4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r3fl7"]
+
+[sub_resource type="Environment" id="Environment_a0tk4"]
+background_mode = 1
+background_color = Color(0, 0, 0.576471, 1)
+ambient_light_color = Color(0, 0, 0.823529, 1)
+ambient_light_energy = 0.2
+fog_enabled = true
+fog_light_color = Color(0.365462, 0.557565, 0.814516, 1)
+fog_density = 0.05
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a0tk4"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Node3D" type="Node3D" parent="."]
+script = ExtResource("1_a202f")
+block_mesh = SubResource("BoxMesh_a0tk4")
+block_material = SubResource("StandardMaterial3D_r3fl7")
+artifact_scene = ExtResource("2_a0tk4")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_a0tk4")
+
+[node name="player" type="CharacterBody3D" parent="."]
+script = ExtResource("2_noarx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="player"]
+shape = SubResource("CapsuleShape3D_a0tk4")
+
+[node name="Camera3D" type="Camera3D" parent="player"]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="player/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0357191, 0)
